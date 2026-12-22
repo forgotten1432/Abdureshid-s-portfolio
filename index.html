@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch (_) {}
+  </script>
+
+  <title>Abdureshid — Yazılım Geliştirici &amp; Dil Teknolojileri</title>
+  <meta name="description" content="Abdureshid'in (forgotten1432) kişisel portfolyosu: Rust çekirdekli RTL okuyucu Oqu, çevrimdışı sesle yazma destekli Uygurca Klavye, hibrit OCR Studio, Kur'an okuyucu ve yerel öncelikli dil araçları.">
+  <meta name="author" content="Abdureshid">
+  <meta property="og:title" content="Abdureshid — Yazılım Geliştirici &amp; Dil Teknolojileri">
+  <meta property="og:description" content="Sağdan sola (RTL), çevrimdışı ve yüksek zanaatlı mobil, masaüstü ve web yazılımları.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#F7F3EC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#11100E" media="(prefers-color-scheme: dark)">
+
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=JetBrains+Mono:wght@400;500&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <a href="#main-content" class="skip-link" data-i18n="skip_link">İçeriğe geç</a>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Abdureshid">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
+            <rect width="32" height="32" rx="8" fill="currentColor"/>
+            <path d="M16 6.5L23.5 24.5h-3.2l-1.55-3.9h-5.5L11.7 24.5H8.5L16 6.5zm0 5.7L14.3 17.5h3.4L16 12.2z" class="brand-mark-letter"/>
+            <rect x="14.75" y="23.5" width="2.5" height="2.5" transform="rotate(45 16 24.75)" class="brand-mark-accent"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Abdureshid</span>
+          <span class="brand-sub" data-i18n="brand_role">Dijital Zanaatkâr</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#work" data-i18n="nav_work">Projeler</a>
+        <a href="#lab" data-i18n="nav_lab">Laboratuvar</a>
+        <a href="#archive" data-i18n="nav_archive">Arşiv</a>
+        <a href="#about" data-i18n="nav_about">Hakkımda</a>
+        <a href="#contact" data-i18n="nav_contact">İletişim</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="lang-switcher" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="tr" aria-pressed="true" title="Türkçe">TR</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" title="English">EN</button>
+          <button type="button" class="lang-btn lang-btn--ug" data-lang="ug" aria-pressed="false" title="ئۇيغۇرچە" lang="ug">ئۇ</button>
+        </div>
+
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle color scheme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+          <span class="sr-only" id="theme-toggle-label">Tema değiştir</span>
+        </button>
+
+        <button type="button" id="cmd-open-btn" class="cmd-trigger" aria-label="Command palette">
+          <span class="cmd-label" data-i18n="cmd_btn">Ara</span>
+          <kbd aria-hidden="true">⌘K</kbd>
+        </button>
+
+        <button type="button" id="mobile-menu-btn" class="icon-btn mobile-only" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav-panel">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile nav drawer -->
+    <nav id="mobile-nav-panel" class="mobile-nav-panel" aria-label="Mobile" hidden>
+      <a href="#work" data-i18n="nav_work">Projeler</a>
+      <a href="#lab" data-i18n="nav_lab">Laboratuvar</a>
+      <a href="#archive" data-i18n="nav_archive">Arşiv</a>
+      <a href="#about" data-i18n="nav_about">Hakkımda</a>
+      <a href="#contact" data-i18n="nav_contact">İletişim</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="eyebrow-index">01</span>
+            <span data-i18n="hero_eyebrow">Yazılım Mühendisliği &amp; Dil Teknolojileri</span>
+          </p>
+
+          <h1 class="hero-title" data-i18n="hero_title">
+            Kalıcı, <em>çevrimdışı</em> ve çok dilli yazılımlar tasarlıyorum.
+          </h1>
+
+          <p class="hero-lead" data-i18n="hero_lead">
+            Rust çekirdekli Android okuyuculardan cihaz içi Uygurca ses tanımaya, masaüstü OCR stüdyosundan yerel öncelikli web uygulamalarına kadar; az temsil edilen alfabeler ve özenli okuma deneyimleri için yazılım üretiyorum.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#work" class="btn btn-primary">
+              <span data-i18n="hero_cta_work">Seçilmiş Projeler</span>
+              <svg class="dir-arrow" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 10h12M11 5l5 5-5 5"/>
+              </svg>
+            </a>
+            <a href="#lab" class="btn btn-ghost" data-i18n="hero_cta_lab">
+              Canlı Dil Laboratuvarı
+            </a>
+          </div>
+
+          <dl class="hero-stats">
+            <div class="stat-item">
+              <dt data-i18n="stat_repos_label">Açık Kaynak Depo</dt>
+              <dd class="mono">16+</dd>
+            </div>
+            <div class="stat-item">
+              <dt data-i18n="stat_wer_label">Cihaz İçi Uygurca WER</dt>
+              <dd class="mono">11.6%</dd>
+            </div>
+            <div class="stat-item">
+              <dt data-i18n="stat_langs_label">Öncelikli Diller</dt>
+              <dd>TR · EN · <span lang="ug" class="ug-inline">ئۇيغۇرچە</span></dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="hero-visual">
+          <div class="hero-frame">
+            <img
+              src="./assets/hero-atelier.webp"
+              alt="Sakin bir çalışma masasında keten ciltli defter, seramik mürekkep hokkası ve pirinç dolma kalem"
+              width="864"
+              height="1152"
+              fetchpriority="high"
+            >
+            <div class="hero-caption-card">
+              <span class="specimen-label mono" data-i18n="specimen_label">CANLI ÖRNEK · RTL</span>
+              <p class="specimen-ug" lang="ug" dir="rtl">ئوقۇش — ھەر بىر ھەرپنىڭ ھۆرمىتى بىلەن</p>
+              <p class="specimen-sub" data-i18n="specimen_sub">Oqu · Uyghur OCR Studio · Uygurca Klavye</p>
+            </div>
+          </div>
+          <figcaption class="sr-only" data-i18n="hero_img_caption">Abdureshid'in dijital zanaat anlayışını temsil eden çalışma masası fotoğrafı.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Pillars Strip -->
+    <section class="pillars-strip" aria-label="Engineering principles">
+      <div class="container pillars-grid">
+        <div class="pillar">
+          <span class="pillar-num mono">I</span>
+          <h2 class="pillar-title" data-i18n="pillar_1_title">Çevrimdışı &amp; Mahremiyet</h2>
+          <p class="pillar-desc" data-i18n="pillar_1_desc">Belgeleriniz, sesiniz ve çalışma kayıtlarınız cihazınızda kalır. Sunucusuz PWA, SQLite ve yerel yapay zekâ modelleri.</p>
+        </div>
+        <div class="pillar">
+          <span class="pillar-num mono">II</span>
+          <h2 class="pillar-title" data-i18n="pillar_2_title">RTL &amp; Alfabe Titizliği</h2>
+          <p class="pillar-desc" data-i18n="pillar_2_desc">Uygurca, Arapça ve Türkçe için gerçek çift yönlü düzen, HarfBuzz şekillendirmesi ve 11 kurallı metin normalizasyonu.</p>
+        </div>
+        <div class="pillar">
+          <span class="pillar-num mono">III</span>
+          <h2 class="pillar-title" data-i18n="pillar_3_title">Doğrudan Sistem Gücü</h2>
+          <p class="pillar-desc" data-i18n="pillar_3_desc">Kotlin + Rust çekirdek, Apple Silicon Metal üzerinde llama.cpp, nicemlenmiş ONNX ses modelleri ve derlemesiz WebAssembly.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Works -->
+    <section class="section work-section" id="work">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">
+              <span class="eyebrow-index">02</span>
+              <span data-i18n="work_eyebrow">Seçilmiş Çalışmalar</span>
+            </p>
+            <h2 class="section-title" data-i18n="work_title">Özenle inşa edilmiş araçlar</h2>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Project categories">
+            <button type="button" class="filter-btn" role="tab" aria-selected="true" data-filter="all" data-i18n="filter_all">Tümü</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="language" data-i18n="filter_language">Uygurca &amp; Dil</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="native" data-i18n="filter_native">Mobil &amp; Masaüstü</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="web" data-i18n="filter_web">Web &amp; PWA</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Engineering Lab -->
+    <section class="section lab-section" id="lab">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">
+              <span class="eyebrow-index">03</span>
+              <span data-i18n="lab_eyebrow">Mühendislik Laboratuvarı</span>
+            </p>
+            <h2 class="section-title" data-i18n="lab_title">Dil teknolojilerini burada deneyimle</h2>
+            <p class="section-subtitle" data-i18n="lab_subtitle">
+              Gerçek projelerimde çalışan Uygurca dönüştürme, metin normalizasyonu ve konuşma tanıma ölçüm araçlarının tarayıcıda çalışan canlı kesitleri.
+            </p>
+          </div>
+        </div>
+
+        <div class="lab-shell">
+          <div class="lab-tabs" role="tablist" aria-label="Lab tools">
+            <button type="button" class="lab-tab" role="tab" aria-selected="true" aria-controls="panel-translit" id="tab-translit" data-lab-tab="translit">
+              <span class="lab-tab-num mono">01</span>
+              <span data-i18n="lab_tab_translit">ULY ↔ UEY Dönüştürücü</span>
+            </button>
+            <button type="button" class="lab-tab" role="tab" aria-selected="false" aria-controls="panel-norm" id="tab-norm" data-lab-tab="norm">
+              <span class="lab-tab-num mono">02</span>
+              <span data-i18n="lab_tab_norm">OCR Normalizasyon</span>
+            </button>
+            <button type="button" class="lab-tab" role="tab" aria-selected="false" aria-controls="panel-wer" id="tab-wer" data-lab-tab="wer">
+              <span class="lab-tab-num mono">03</span>
+              <span data-i18n="lab_tab_wer">THUYG-20 Ses Ölçümü</span>
+            </button>
+          </div>
+
+          <!-- Tool 1: Transliterator -->
+          <div class="lab-panel" id="panel-translit" role="tabpanel" aria-labelledby="tab-translit">
+            <div class="lab-tool-top">
+              <p class="lab-tool-desc" data-i18n="translit_desc">
+                Uygurca Klavye'deki ses tanıma çıktısı Latin ULY'den Arap harfli UEY'ye aynı mantıkla dönüştürülür. Hemze yerleşimi, digraflar (ch, gh, sh, ng) ve noktalama anlık işlenir.
+              </p>
+              <div class="lab-presets">
+                <button type="button" class="preset-chip" data-preset="Salam dunya! Uyghur tili gozel we bay tildur.">Salam dunya</button>
+                <button type="button" class="preset-chip" data-preset="Oqu — kitap oqush üchün yézilghan ésléq qoral.">Oqu</button>
+                <button type="button" class="preset-chip" data-preset="Yéngi texnologiye bilen ana tilimizni qoghdayli.">Texnologiye</button>
+                <button type="button" class="preset-chip" data-preset="Chongqur bilim we sabir bilan ishlaymiz, shundaq emesmu?">Sabir &amp; bilim</button>
+              </div>
+            </div>
+
+            <div class="translit-grid">
+              <div class="io-card">
+                <div class="io-header">
+                  <label for="translit-input" id="translit-input-label" class="mono">LATIN · ULY</label>
+                  <button type="button" class="mini-btn" id="translit-clear" data-i18n="btn_clear">Temizle</button>
+                </div>
+                <textarea id="translit-input" rows="4" spellcheck="false" placeholder="Salam dunya...">Salam dunya! Uyghur tili gozel we bay tildur.</textarea>
+              </div>
+
+              <div class="translit-swap-col">
+                <button type="button" id="translit-swap" class="swap-btn" aria-label="Swap direction">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 16V4m0 0L3 8m4-4 4 4M17 8v12m0 0 4-4m-4 4-4-4"/>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="io-card io-card--output">
+                <div class="io-header">
+                  <span id="translit-output-label" class="mono">ARABIC · UEY (RTL)</span>
+                  <button type="button" class="mini-btn" id="translit-copy" data-i18n="btn_copy">Kopyala</button>
+                </div>
+                <div id="translit-output" class="translit-output" dir="rtl" lang="ug" aria-live="polite"></div>
+              </div>
+            </div>
+            <p class="lab-footnote mono" id="translit-meta" aria-live="polite"></p>
+          </div>
+
+          <!-- Tool 2: Normalization Inspector -->
+          <div class="lab-panel" id="panel-norm" role="tabpanel" aria-labelledby="tab-norm" hidden>
+            <div class="lab-tool-top">
+              <p class="lab-tool-desc" data-i18n="norm_desc">
+                Uyghur OCR Studio taranmış kitaplardan çıkan kirli metinleri orijinaline dokunmadan temizler. Kuralları tek tek açıp kapatarak farkı inceleyin.
+              </p>
+            </div>
+
+            <div class="norm-rules" id="norm-rules">
+              <label class="rule-toggle"><input type="checkbox" data-rule="persian" checked> <span data-i18n="rule_persian">ک / ی / ة → ك / ي / ە</span></label>
+              <label class="rule-toggle"><input type="checkbox" data-rule="tatweel" checked> <span data-i18n="rule_tatweel">Tatvil (ـ) temizle</span></label>
+              <label class="rule-toggle"><input type="checkbox" data-rule="diacritics" checked> <span data-i18n="rule_diacritics">Hareke temizle</span></label>
+              <label class="rule-toggle"><input type="checkbox" data-rule="invisible" checked> <span data-i18n="rule_invisible">Görünmez karakter</span></label>
+              <label class="rule-toggle"><input type="checkbox" data-rule="digits" checked> <span data-i18n="rule_digits">Doğu rakamları → 0-9</span></label>
+              <label class="rule-toggle"><input type="checkbox" data-rule="punct" checked> <span data-i18n="rule_punct">Noktalama &amp; boşluk</span></label>
+            </div>
+
+            <div class="norm-grid">
+              <div class="io-card">
+                <div class="io-header">
+                  <label for="norm-input" class="mono" data-i18n="norm_raw_label">HAM OCR ÇIKTISI</label>
+                  <button type="button" class="mini-btn" id="norm-reset" data-i18n="btn_reset">Örneği yükle</button>
+                </div>
+                <textarea id="norm-input" rows="4" dir="rtl" lang="ug" spellcheck="false"></textarea>
+              </div>
+              <div class="io-card io-card--output">
+                <div class="io-header">
+                  <span class="mono" data-i18n="norm_clean_label">NORMALİZE EDİLMİŞ</span>
+                  <span class="mono norm-badge" id="norm-diff-count">0 değişiklik</span>
+                </div>
+                <div id="norm-output" class="translit-output" dir="rtl" lang="ug" aria-live="polite"></div>
+              </div>
+            </div>
+            <div class="norm-changes" id="norm-changes" aria-live="polite"></div>
+          </div>
+
+          <!-- Tool 3: THUYG-20 WER Benchmark -->
+          <div class="lab-panel" id="panel-wer" role="tabpanel" aria-labelledby="tab-wer" hidden>
+            <div class="lab-tool-top">
+              <p class="lab-tool-desc" data-i18n="wer_desc">
+                Uygurca Klavye'nin tamamen cihaz içinde çalışan ses tanıma motorunun THUYG-20 test setindeki (300 görülmemiş cümle) kelime hata oranı (WER) gelişimi. Düşük değer daha iyi doğruluğu gösterir.
+              </p>
+            </div>
+
+            <div class="wer-layout">
+              <div class="wer-chart" id="wer-chart" role="list" aria-label="THUYG-20 WER progression"></div>
+              <aside class="wer-detail" id="wer-detail" aria-live="polite">
+                <span class="specimen-label mono" id="wer-detail-version">v1.1 · int8</span>
+                <h3 class="wer-detail-title" id="wer-detail-title">Seçili yapılandırma</h3>
+                <p class="wer-detail-wer mono" id="wer-detail-value">12.0% WER</p>
+                <p class="wer-detail-body" id="wer-detail-body"></p>
+                <dl class="wer-specs" id="wer-detail-specs"></dl>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Repository Archive -->
+    <section class="section archive-section" id="archive">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">
+              <span class="eyebrow-index">04</span>
+              <span data-i18n="archive_eyebrow">Açık Kaynak Arşivi</span>
+            </p>
+            <h2 class="section-title" data-i18n="archive_title">Tüm depolar ve temel çalışmalar</h2>
+          </div>
+          <a href="https://github.com/forgotten1432?tab=repositories" target="_blank" rel="noopener noreferrer" class="text-link">
+            <span>github.com/forgotten1432</span>
+            <svg class="dir-arrow" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 15 15 5M8 5h7v7"/>
+            </svg>
+          </a>
+        </div>
+
+        <div class="archive-table-wrap">
+          <table class="archive-table">
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="col_year">Yıl</th>
+                <th scope="col" data-i18n="col_project">Proje</th>
+                <th scope="col" class="col-desc" data-i18n="col_desc">Kısa Açıklama</th>
+                <th scope="col" data-i18n="col_stack">Teknoloji</th>
+                <th scope="col" class="col-link" data-i18n="col_link">Bağlantı</th>
+              </tr>
+            </thead>
+            <tbody id="archive-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Capabilities -->
+    <section class="section about-section" id="about">
+      <div class="container about-grid">
+        <div class="about-left">
+          <p class="eyebrow">
+            <span class="eyebrow-index">05</span>
+            <span data-i18n="about_eyebrow">Hakkımda</span>
+          </p>
+          <h2 class="section-title" data-i18n="about_title">Küçük ayrıntıların büyük saygısı</h2>
+          <div class="about-prose">
+            <p data-i18n="about_p1">
+              Ben Abdureshid. Çoğunlukla insanların her gün açtığı — kitap okuduğu, yazı yazdığı, dil öğrendiği, arşiv taradığı — ama çoğu zaman sağdan sola alfabelerde veya çevrimdışı koşullarda yarım kalan yazılımları baştan, özenle inşa ediyorum.
+            </p>
+            <p data-i18n="about_p2">
+              Benim için iyi bir yazılım; kullanıcıdan hesap istemez, belgelerini gizlice bir buluta yüklemez, yavaşlamaz ve dilinin tipografik kurallarına saygı duyar. İster Android'de Rust + PDFium ile 600 sayfalık bir kitabı ters yönde çevirmek olsun, ister macOS'te Metal ile yerel OCR çalıştırmak — doğru problemi sade ve dayanıklı araçlarla çözmeye odaklanırım.
+            </p>
+          </div>
+        </div>
+
+        <div class="about-right">
+          <div class="stack-group">
+            <h3 class="stack-title mono" data-i18n="stack_systems">MOBİL &amp; SİSTEMLER</h3>
+            <p class="stack-items">Kotlin · Rust · PDFium · Android WebView (HarfBuzz) · Flutter / Dart · Python · PySide6 (Qt) · SQLite · Java</p>
+          </div>
+          <div class="stack-group">
+            <h3 class="stack-title mono" data-i18n="stack_ai">YAPAY ZEKÂ &amp; DİL TEKNOLOJİLERİ</h3>
+            <p class="stack-items">ONNX Runtime (int8 ASR) · Beam Search &amp; Character LM · llama.cpp (Metal) · Chandra OCR 2 · Ollama · Gemini API · Hunspell</p>
+          </div>
+          <div class="stack-group">
+            <h3 class="stack-title mono" data-i18n="stack_web">WEB &amp; YEREL ÖNCELİKLİ</h3>
+            <p class="stack-items">HTML5 · Modern CSS · Vanilla ES Modules · Progressive Web Apps · Service Workers · WebAssembly · Zstandard · GitHub Actions</p>
+          </div>
+          <div class="stack-group">
+            <h3 class="stack-title mono" data-i18n="stack_scripts">ALFABE &amp; TİPOGRAFİ</h3>
+            <p class="stack-items">Uyghur (UEY / ULY) · Turkish · Arabic · English · BiDi / RTL Layout · Unicode Normalization · SM-2 Spaced Repetition</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / Footer -->
+    <footer class="site-footer" id="contact">
+      <div class="container">
+        <div class="footer-hero">
+          <p class="eyebrow">
+            <span class="eyebrow-index">06</span>
+            <span data-i18n="contact_eyebrow">İletişim</span>
+          </p>
+          <h2 class="footer-title" data-i18n="contact_title">Bir fikrin veya açık kaynak projen mi var?</h2>
+          <p class="footer-lead" data-i18n="contact_lead">
+            Dil teknolojileri, RTL arayüz mühendisliği, çevrimdışı mobil/masaüstü araçları veya açık kaynak iş birlikleri için GitHub üzerinden ulaşabilirsin.
+          </p>
+
+          <div class="footer-actions">
+            <a href="https://github.com/forgotten1432" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
+              </svg>
+              <span data-i18n="contact_github">GitHub Profilim</span>
+            </a>
+            <button type="button" class="btn btn-ghost" id="copy-handle-btn">
+              <span id="copy-handle-label" data-i18n="contact_copy">@forgotten1432 kopyala</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="footer-links">
+            <a href="https://forgotten1432.github.io/quran_app/" target="_blank" rel="noopener noreferrer">Quran App</a>
+            <a href="https://forgotten1432.github.io/engbridge/" target="_blank" rel="noopener noreferrer">EngBridge</a>
+            <a href="https://forgotten1432.github.io/ogrenci-takip-rapor/" target="_blank" rel="noopener noreferrer">Öğrenci Takip</a>
+            <a href="https://github.com/forgotten1432/oqu/releases/latest" target="_blank" rel="noopener noreferrer">Oqu APK</a>
+            <a href="https://github.com/forgotten1432/uyghur-ocr-studio/releases/latest" target="_blank" rel="noopener noreferrer">OCR Studio macOS</a>
+          </div>
+          <div class="footer-meta mono">
+            <span>© <span id="footer-year">2026</span> Abdureshid</span>
+            <button type="button" id="back-to-top" class="back-top-btn" data-i18n="back_top">Yukarı ↑</button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Project Case Study Dialog -->
+  <dialog id="project-dialog" class="modal-dialog case-dialog" aria-labelledby="case-title">
+    <div class="dialog-chrome">
+      <span class="mono dialog-eyebrow" id="case-category">PROJE</span>
+      <button type="button" class="icon-btn dialog-close" data-close-dialog="project-dialog" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6 6 18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="dialog-body" id="case-body"></div>
+  </dialog>
+
+  <!-- Command Palette Dialog -->
+  <dialog id="cmd-dialog" class="modal-dialog cmd-dialog" aria-label="Command palette">
+    <div class="cmd-input-row">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="m20 20-3.5-3.5"/>
+      </svg>
+      <input type="search" id="cmd-input" placeholder="Proje, bölüm veya eylem ara..." autocomplete="off" spellcheck="false">
+      <button type="button" class="mini-btn" data-close-dialog="cmd-dialog">Esc</button>
+    </div>
+    <ul class="cmd-list" id="cmd-list" role="listbox"></ul>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
