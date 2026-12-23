@@ -1,22 +1,17 @@
-# Abdureshid — Kişisel Portfolyo
+# ئابدۇرەشىد — تاللانغان ئەپلەر
 
-Rust çekirdekli RTL okuyucu **Oqu (ئوقۇ)**, çevrimdışı sesle yazma destekli **Uygurca Klavye**, **Uyghur OCR Studio**, **Kur'an Okuyucu**, **EngBridge** ve **Kartlık PWA** gibi projelerimi sergileyen, derlemesiz (zero-build) statik portfolyo sitesi.
+Seçilmiş uygulamalarımı paylaştığım sade, Uygurca (RTL) ana dilli vitrin sitesi. İsteğe bağlı olarak Türkçe (`TR`) ve İngilizce (`EN`) dil desteği de bulunur.
 
-## Özellikler
+**Canlı site:** https://forgotten1432.github.io/Abdureshid-s-portfolio/
 
-- **Üç Dilli & Gerçek Çift Yönlü (TR / EN / ئۇيغۇرچە RTL):** Tek tıkla tüm sayfa düzeni, yönü (`dir="rtl"`) ve tipografisi Uygurcaya geçer.
-- **Canlı Mühendislik Laboratuvarı:**
-  - **ULY ↔ UEY Dönüştürücü:** Latin Uygurcadan Arap harfli Uygurcaya (ve tersine) anlık çeviri.
-  - **OCR Normalizasyon İnceleyici:** Uygurca OCR çıktı temizleme kurallarını tek tek açıp kapatarak canlı fark analizi.
-  - **THUYG-20 Ses Ölçümü:** Cihaz içi konuşma tanıma modelinin WER gelişim grafiği.
-- **Açık / Koyu Tema:** Sistem tercihine saygılı `color-scheme: light dark` ve kalıcı tema geçişi.
-- **Klavye Komut Paleti:** `⌘K` / `Ctrl+K` ile projelere, bölümlere ve ayarlara hızlı erişim.
-- **Özel Görseller & Yüksek Performans:** WebP formatında optimize edilmiş görseller, sıfır derleme adımı, GitHub Pages'e doğrudan hazır.
+## Uygulama Seçme / Ekleme
+
+`app.js` dosyasının en üstündeki `APPS` listesinden:
+- Bir uygulamayı gizlemek için `featured: false` yapın.
+- Yeni bir uygulama eklemek için mevcut nesnelerden birini kopyalayıp görselini `assets/` klasörüne koyun.
 
 ## Yerelde Çalıştırma
 
 ```bash
 python3 -m http.server 8000
 ```
-
-Ardından tarayıcıda `http://localhost:8000` adresini açın.
