@@ -165,6 +165,58 @@ const APPS = [
     liveUrl: null,
   },
   {
+    id: "quran-recitation",
+    featured: true,
+    categories: ["mobile"],
+    badge: "v0.3.0",
+    platform: "Android",
+    image: "./assets/quran-recitation.webp",
+    imageAlt: {
+      ug: "ياغاچ ئۈستەلدىكى مۇسھەپ ۋە مىس مىكروفون",
+      tr: "Ceviz masa üzerinde keten ciltli mushaf ve pirinç mikrofon",
+      en: "Linen-bound manuscript beside a vintage brass condenser microphone on walnut desk",
+    },
+    title: {
+      ug: "قۇرئان يادلاش ستۇدىيىسى",
+      tr: "Kur’an Ezber Stüdyosu",
+      en: "Quran Recitation Studio",
+    },
+    subtitle: {
+      ug: "Quran Recitation Studio",
+      tr: "قۇرئان يادلاش ستۇدىيىسى",
+      en: "قۇرئان يادلاش ستۇدىيىسى",
+    },
+    desc: {
+      ug: "پۈتۈنلەي تورسىز، ئاۋاز تونۇپ ئايەت ئەگىشىدىغان قۇرئان يادلاش Android ئەپى. Amiri مۇسھەپ خېتى ۋە 3 خىل كۆرۈنۈش تېمىسى بار.",
+      tr: "Tamamen çevrimdışı çalışan, ses tanıyarak ayet takip eden Kur’an ezber Android uygulaması. Amiri Mushaf hattı ve 3 tema içerir.",
+      en: "Fully offline Android Quran memorization tracker with on-device Arabic speech recognition, Amiri Mushaf typography, and 3 themes.",
+    },
+    features: {
+      ug: [
+        "ئۈسكۈنە ئىچىدە sherpa-onnx (36 MB INT8) بىلەن تورسىز تىلاۋەت تونۇش؛ ئاۋاز ھېچيەرگە ئەۋەتىلمەيدۇ.",
+        "3 ئوقۇش ھالىتى: ئەقلىي يادلاش، بىرىنچى سۆز ئوچۇق ۋە ئوچۇق مۇسھەپ.",
+        "114 سۈرە، خەتكۈچ، كۈنلۈك نىشان، خاتالاشقان ئايەتلەرنى تەكرارلاش ستاتىستىكىسى.",
+        "Amiri خەت نۇسخىسى، 3 تېما (پارسومېن، كېچە AMOLED، يورۇق) ۋە ئەپ ئىچىدە يېڭىلاش تەكشۈرۈش.",
+      ],
+      tr: [
+        "Cihaz içinde sherpa-onnx (36 MB INT8) ile çevrimdışı tilavet takibi; ses asla sunucuya gönderilmez.",
+        "3 çalışma modu: Akıllı Ezber, İlk Kelime Açık ve Açık Mushaf.",
+        "114 sure kütüphanesi, yer imleri, günlük hedef, seri ve zayıf ayet tekrar istatistikleri.",
+        "Gömülü Amiri Mushaf hattı, 3 tema (Parşömen, Gece AMOLED, Açık) ve uygulama içi güncelleme kontrolü.",
+      ],
+      en: [
+        "On-device offline recitation tracking via sherpa-onnx (36 MB INT8); audio never leaves the phone.",
+        "3 study modes: Smart Memorize, First-Word Hint, and Open Mushaf.",
+        "114-surah library, bookmarks, daily goals, streaks, and weak-ayah drill stats.",
+        "Bundled Amiri Mushaf font, 3 themes (Parchment, AMOLED Dark, Light), and in-app update checker.",
+      ],
+    },
+    repoUrl: "https://github.com/forgotten1432/quran-recitation-tracker",
+    releaseUrl: "https://github.com/forgotten1432/quran-recitation-tracker/releases/latest",
+    privacyUrl: "https://github.com/forgotten1432/quran-recitation-tracker/blob/main/PRIVACY_POLICY.md",
+    liveUrl: null,
+  },
+  {
     id: "quran-app",
     featured: true,
     categories: ["mobile", "web"],
@@ -338,6 +390,7 @@ const I18N = {
     btn_details: "تەپسىلات",
     btn_github: "GitHub",
     btn_repo: "كود ئامبىرى",
+    btn_privacy: "مەخپىيەتلىك سىياسىتى",
     footer_note: "تېخىمۇ كۆپ تۈر، چۈشۈرۈش ۋە ئالاقە ئۈچۈن:",
     footer_github: "GitHub بېتىم",
     footer_copy: "@forgotten1432 كۆچۈرۈش",
@@ -365,6 +418,7 @@ const I18N = {
     btn_details: "Detay",
     btn_github: "GitHub",
     btn_repo: "Kaynak Kod",
+    btn_privacy: "Gizlilik Politikası",
     footer_note: "Daha fazla proje, sürüm ve iletişim için:",
     footer_github: "GitHub Profilim",
     footer_copy: "@forgotten1432 kopyala",
@@ -392,6 +446,7 @@ const I18N = {
     btn_details: "Details",
     btn_github: "GitHub",
     btn_repo: "Source Code",
+    btn_privacy: "Privacy Policy",
     footer_note: "For more projects, releases, and contact:",
     footer_github: "GitHub Profile",
     footer_copy: "Copy @forgotten1432",
@@ -660,6 +715,16 @@ function openAppDetail(appId) {
   repoBtn.className = app.liveUrl || app.releaseUrl ? "btn btn-ghost" : "btn btn-primary";
   repoBtn.textContent = `${dict.btn_repo} (GitHub) ↗`;
   actions.append(repoBtn);
+
+  if (app.privacyUrl) {
+    const privBtn = document.createElement("a");
+    privBtn.href = app.privacyUrl;
+    privBtn.target = "_blank";
+    privBtn.rel = "noopener noreferrer";
+    privBtn.className = "link-subtle";
+    privBtn.textContent = `${dict.btn_privacy} ↗`;
+    actions.append(privBtn);
+  }
 
   body.append(img, h2, sub, desc, ul, actions);
 
